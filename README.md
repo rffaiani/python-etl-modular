@@ -1,25 +1,26 @@
-# ETL de Vendas com Python e Pandas
+# ETL de Vendas com Python
 
 ## Objetivo
 
-Demonstrar a utilização do Python e da biblioteca Pandas para construção de um processo ETL simples, incluindo leitura de arquivos Excel, tratamento de dados, criação de métricas de negócio, agregações e exportação de resultados.
+Desenvolver um processo ETL estruturado utilizando Python, aplicando conceitos de organização de código, funções, tratamento de dados e geração de arquivos para análise.
+
+Neste projeto, o notebook utilizado no Projeto 1 foi convertido para um script Python (`etl_vendas.py`), aproximando a solução de um cenário utilizado em projetos reais de Engenharia de Dados.
 
 ---
 
-## Tecnologias Utilizadas
+# Tecnologias Utilizadas
 
-* Python 3.14
-* Pandas
-* OpenPyXL
-* Jupyter Notebook
-* Visual Studio Code
+- Python 3.14
+- Pandas
+- OpenPyXL
+- Visual Studio Code
 
 ---
 
-## Estrutura do Projeto
+# Estrutura do Projeto
 
 ```text
-treino_python_etl/
+treino_python_etl2/
 │
 ├── dados/
 │   └── vendas_z.xlsx
@@ -28,157 +29,193 @@ treino_python_etl/
 │   ├── vendas_filtradas.csv
 │   └── resumo_produtos.csv
 │
-├── docs/
-│   ├── leitura_excel.png
-│   ├── faturamento.png
-│   └── resumo_produtos.png
-│
-├── etl_vendas.ipynb
+├── etl_vendas.py
 ├── requirements.txt
 └── README.md
 ```
 
 ---
 
-## Regras de Negócio Implementadas
-
-### 1. Leitura dos Dados
-
-Importação de dados de vendas a partir de um arquivo Excel utilizando Pandas.
-
-### 2. Análise Exploratória
-
-Validação inicial dos dados através de:
-
-* Quantidade de linhas e colunas
-* Tipos de dados
-* Identificação de valores nulos
-
-### 3. Tratamento dos Dados
-
-Foram aplicadas as seguintes regras:
-
-* Clientes nulos preenchidos com "Cliente Não Informado"
-* Quantidades nulas preenchidas pela média da coluna
-* Preços nulos preenchidos pela média da coluna
-
-### 4. Conversão de Datas
-
-Conversão da coluna Data para o tipo datetime para futuras análises temporais.
-
-### 5. Criação de Métrica de Negócio
-
-Criação da coluna:
+# Arquitetura do ETL
 
 ```text
-Faturamento = Quantidade × Preço
+Excel
+   │
+   ▼
+carregar_dados()
+   │
+   ▼
+tratar_nulos()
+   │
+   ▼
+converter_datas()
+   │
+   ▼
+calcular_faturamento()
+   │
+   ▼
+filtrar_vendas()
+   │
+   ▼
+gerar_resumo_produtos()
+   │
+   ▼
+exportar_arquivos()
+   │
+   ▼
+CSV
 ```
 
-### 6. Filtro de Vendas
+---
 
-Seleção das vendas com faturamento superior a R$ 10.000.
+# Funcionalidades
 
-### 7. Resumo por Produto
+O script executa automaticamente as seguintes etapas:
 
-Agrupamento dos dados por produto para cálculo do faturamento total.
-
-### 8. Exportação dos Resultados
-
-Geração dos arquivos:
-
-* vendas_filtradas.csv
-* resumo_produtos.csv
+- Leitura do arquivo Excel
+- Tratamento de valores nulos
+- Conversão de datas
+- Cálculo do faturamento
+- Filtro de vendas acima de R$ 10.000
+- Agrupamento por produto
+- Exportação dos resultados em CSV
 
 ---
 
-## Principais Conceitos de Pandas Utilizados
+# Organização do Código
 
-* read_excel()
-* shape
-* info()
-* isnull()
-* fillna()
-* to_datetime()
-* groupby()
-* sum()
-* sort_values()
-* to_csv()
+Cada etapa do ETL foi implementada em uma função específica.
 
----
-
-## Evidências do Projeto
-
-### Leitura dos Dados
-
-Carregamento do arquivo Excel e visualização inicial dos registros.
-
-![Leitura dos Dados](docs/leitura_excel.png)
+| Função | Responsabilidade |
+|---------|------------------|
+| carregar_dados() | Lê o arquivo Excel |
+| tratar_nulos() | Trata valores ausentes |
+| converter_datas() | Converte a coluna Data |
+| calcular_faturamento() | Cria a coluna Faturamento |
+| filtrar_vendas() | Filtra vendas acima de R$ 10.000 |
+| gerar_resumo_produtos() | Agrupa por produto |
+| exportar_arquivos() | Gera os arquivos CSV |
+| main() | Controla todo o fluxo do ETL |
 
 ---
 
-### Criação da Coluna de Faturamento
+# Conceitos de Python Praticados
 
-Criação de uma métrica derivada utilizando quantidade e preço.
+Neste projeto foram utilizados diversos conceitos fundamentais da linguagem:
 
-![Criação da Coluna Faturamento](docs/faturamento.png)
-
----
-
-### Resumo por Produto
-
-Agrupamento dos dados para cálculo do faturamento total por produto.
-
-![Resumo por Produto](docs/resumo_produtos.png)
-
----
-
-## Arquivos Gerados
-
-Ao final do processamento são gerados os seguintes arquivos:
-
-| Arquivo              | Descrição                                   |
-| -------------------- | ------------------------------------------- |
-| vendas_filtradas.csv | Vendas com faturamento superior a R$ 10.000 |
-| resumo_produtos.csv  | Resumo do faturamento total por produto     |
+- funções (`def`)
+- parâmetros
+- retorno de funções (`return`)
+- função principal (`main`)
+- organização em pipeline
+- constantes
+- f-strings
+- DataFrames com Pandas
 
 ---
 
-## Como Executar
+# Conceitos de Pandas Utilizados
 
-### Instalar dependências
+- read_excel()
+- fillna()
+- to_datetime()
+- groupby()
+- sum()
+- reset_index()
+- to_csv()
+
+---
+
+# Saída do Programa
+
+Ao executar:
+
+```bash
+python etl_vendas.py
+```
+
+o programa apresenta um log semelhante a:
+
+```text
+==================================================
+             ETL DE VENDAS
+==================================================
+
+✓ Dados carregados
+
+✓ Valores nulos tratados
+
+✓ Datas convertidas
+
+✓ Faturamento calculado
+
+✓ Vendas filtradas
+
+✓ Resumo por produto gerado
+
+✓ Arquivos exportados
+
+ETL finalizado com sucesso!
+```
+
+---
+
+# Arquivos Gerados
+
+| Arquivo | Descrição |
+|---------|-----------|
+| vendas_filtradas.csv | Vendas acima de R$ 10.000 |
+| resumo_produtos.csv | Faturamento por produto |
+
+---
+
+# Como Executar
+
+Instale as dependências:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Abrir o notebook
+Execute:
 
 ```bash
-jupyter notebook
+python etl_vendas.py
 ```
-
-ou executar diretamente pelo Visual Studio Code utilizando a extensão Jupyter.
 
 ---
 
-## Próximos Passos
+# Evolução do Projeto
 
-Este projeto será evoluído nas próximas versões:
+Este projeto representa a evolução do Projeto 1.
 
-### Projeto 2
-
-Conversão do notebook para um script Python estruturado utilizando funções.
+Projeto 1
 
 ```text
 Excel
-↓
-etl_vendas.py
-↓
+      │
+Notebook (.ipynb)
+      │
+      ▼
 CSV
 ```
 
+Projeto 2
+
+```text
+Excel
+      │
+Python (.py)
+      │
+Funções
+      │
+Pipeline ETL
+      │
+      ▼
+CSV
+```
 
 ---
 
-Projeto desenvolvido com foco em aprendizado de Python aplicado a processos ETL, análise de dados e preparação para projetos de Engenharia de Dados.
+
 
