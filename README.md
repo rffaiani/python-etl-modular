@@ -1,10 +1,10 @@
-# ETL de Vendas com Python
+# ETL de Vendas com Python - Projeto 3
 
 ## Objetivo
 
-Desenvolver um processo ETL estruturado utilizando Python, aplicando conceitos de organização de código, funções, tratamento de dados e geração de arquivos para análise.
+Desenvolver um processo ETL utilizando Python com uma arquitetura modular, separando as responsabilidades de extração, transformação, exportação, configuração e logs.
 
-Neste projeto, o notebook utilizado no Projeto 1 foi convertido para um script Python (`etl_vendas.py`), aproximando a solução de um cenário utilizado em projetos reais de Engenharia de Dados.
+Este projeto representa uma evolução dos projetos anteriores, aproximando a solução da organização encontrada em aplicações reais de Engenharia de Dados.
 
 ---
 
@@ -14,13 +14,15 @@ Neste projeto, o notebook utilizado no Projeto 1 foi convertido para um script P
 - Pandas
 - OpenPyXL
 - Visual Studio Code
+- Git
+- GitHub
 
 ---
 
 # Estrutura do Projeto
 
 ```text
-treino_python_etl2/
+treino_python_etl3/
 │
 ├── dados/
 │   └── vendas_z.xlsx
@@ -29,14 +31,40 @@ treino_python_etl2/
 │   ├── vendas_filtradas.csv
 │   └── resumo_produtos.csv
 │
-├── etl_vendas.py
+├── src/
+│   ├── constantes.py
+│   ├── extracao.py
+│   ├── transformacao.py
+│   ├── exportacao.py
+│   └── logs.py
+│
+├── main.py
 ├── requirements.txt
 └── README.md
 ```
 
 ---
 
-# Arquitetura do ETL
+# Arquitetura do Projeto
+
+```text
+                 main.py
+                     │
+     ┌───────────────┼────────────────┐
+     │               │                │
+     ▼               ▼                ▼
+extracao.py   transformacao.py   exportacao.py
+     │               │                │
+     └───────────────┼────────────────┘
+                     │
+               constantes.py
+                     │
+                  logs.py
+```
+
+---
+
+# Fluxo do ETL
 
 ```text
 Excel
@@ -68,53 +96,53 @@ CSV
 
 ---
 
+# Organização dos Módulos
+
+| Arquivo | Responsabilidade |
+|---------|------------------|
+| main.py | Orquestra toda a execução do ETL |
+| constantes.py | Centraliza configurações e caminhos |
+| extracao.py | Leitura dos dados |
+| transformacao.py | Regras de negócio |
+| exportacao.py | Exportação dos arquivos |
+| logs.py | Mensagens exibidas durante a execução |
+
+---
+
 # Funcionalidades
 
-O script executa automaticamente as seguintes etapas:
+O ETL executa automaticamente:
 
-- Leitura do arquivo Excel
+- Leitura do Excel
 - Tratamento de valores nulos
 - Conversão de datas
 - Cálculo do faturamento
 - Filtro de vendas acima de R$ 10.000
 - Agrupamento por produto
-- Exportação dos resultados em CSV
-
----
-
-# Organização do Código
-
-Cada etapa do ETL foi implementada em uma função específica.
-
-| Função | Responsabilidade |
-|---------|------------------|
-| carregar_dados() | Lê o arquivo Excel |
-| tratar_nulos() | Trata valores ausentes |
-| converter_datas() | Converte a coluna Data |
-| calcular_faturamento() | Cria a coluna Faturamento |
-| filtrar_vendas() | Filtra vendas acima de R$ 10.000 |
-| gerar_resumo_produtos() | Agrupa por produto |
-| exportar_arquivos() | Gera os arquivos CSV |
-| main() | Controla todo o fluxo do ETL |
+- Exportação para CSV
+- Exibição das etapas do processamento
+- Tratamento de exceções
 
 ---
 
 # Conceitos de Python Praticados
 
-Neste projeto foram utilizados diversos conceitos fundamentais da linguagem:
+Durante o desenvolvimento foram utilizados diversos conceitos da linguagem:
 
 - funções (`def`)
+- módulos
+- imports
 - parâmetros
-- retorno de funções (`return`)
-- função principal (`main`)
-- organização em pipeline
+- retorno (`return`)
 - constantes
+- função principal (`main`)
+- tratamento de exceções (`try/except`)
+- organização por responsabilidade
 - f-strings
-- DataFrames com Pandas
 
 ---
 
-# Conceitos de Pandas Utilizados
+# Conceitos de Pandas
 
 - read_excel()
 - fillna()
@@ -126,34 +154,49 @@ Neste projeto foram utilizados diversos conceitos fundamentais da linguagem:
 
 ---
 
-# Saída do Programa
+# Execução
 
-Ao executar:
+Após instalar as dependências:
 
 ```bash
-python etl_vendas.py
+pip install -r requirements.txt
 ```
 
-o programa apresenta um log semelhante a:
+execute:
+
+```bash
+python main.py
+```
+
+---
+
+# Exemplo de Saída
 
 ```text
 ==================================================
-             ETL DE VENDAS
+          ETL DE VENDAS
 ==================================================
 
-✓ Dados carregados
+1. Carregando dados...
+   ✓ 100 registros carregados.
 
-✓ Valores nulos tratados
+2. Tratando valores nulos...
+   ✓ Valores nulos tratados.
 
-✓ Datas convertidas
+3. Convertendo datas...
+   ✓ Datas convertidas.
 
-✓ Faturamento calculado
+4. Calculando faturamento...
+   ✓ Coluna Faturamento criada.
 
-✓ Vendas filtradas
+5. Filtrando vendas...
+   ✓ 56 vendas encontradas.
 
-✓ Resumo por produto gerado
+6. Gerando resumo por produto...
+   ✓ 7 produtos encontrados.
 
-✓ Arquivos exportados
+7. Exportando arquivos...
+   ✓ Arquivos exportados com sucesso.
 
 ETL finalizado com sucesso!
 ```
@@ -165,57 +208,78 @@ ETL finalizado com sucesso!
 | Arquivo | Descrição |
 |---------|-----------|
 | vendas_filtradas.csv | Vendas acima de R$ 10.000 |
-| resumo_produtos.csv | Faturamento por produto |
+| resumo_produtos.csv | Resumo do faturamento por produto |
 
 ---
 
-# Como Executar
+# Evolução dos Projetos
 
-Instale as dependências:
-
-```bash
-pip install -r requirements.txt
-```
-
-Execute:
-
-```bash
-python etl_vendas.py
-```
-
----
-
-# Evolução do Projeto
-
-Este projeto representa a evolução do Projeto 1.
-
-Projeto 1
+### Projeto 1
 
 ```text
 Excel
-      │
+   │
 Notebook (.ipynb)
-      │
-      ▼
+   │
 CSV
 ```
 
-Projeto 2
+Aprendizados:
 
-```text
-Excel
-      │
-Python (.py)
-      │
-Funções
-      │
-Pipeline ETL
-      │
-      ▼
-CSV
-```
+- Pandas
+- DataFrames
+- ETL básico
 
 ---
 
+### Projeto 2
 
+```text
+Excel
+   │
+Python (.py)
+   │
+Funções
+   │
+Pipeline ETL
+   │
+CSV
+```
 
+Aprendizados:
+
+- funções
+- parâmetros
+- return
+- organização do código
+
+---
+
+### Projeto 3
+
+```text
+Excel
+   │
+main.py
+   │
+───────────────
+│
+├── extracao.py
+├── transformacao.py
+├── exportacao.py
+├── constantes.py
+└── logs.py
+│
+CSV
+```
+
+Aprendizados:
+
+- modularização
+- arquitetura em camadas
+- separação de responsabilidades
+- reutilização de código
+- tratamento de exceções
+- organização semelhante a projetos profissionais
+
+---
